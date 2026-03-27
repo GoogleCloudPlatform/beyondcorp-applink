@@ -122,7 +122,7 @@ echo
 gcloud version || { echo "Please install Google Cloud SDK on this machine \
   (https://cloud.google.com/sdk/docs/install)"; exit 1; }
 echo
-gsutil version # should be installed automatically with gcloud
+gcloud -v # should be installed automatically with gcloud
 echo
 docker version || { echo "Please install Docker Engine on this machine \
   (https://docs.docker.com/engine/install/)"; exit 1; }
@@ -166,7 +166,7 @@ sudo cp ${HOME}/.config/gcloud/application_default_credentials.json /etc/applink
 
 # Use gsutil to fetch the connection configuration file from GCS and move it
 # into the Applink configurations directory
-gsutil cp "${GCS_CONNECTION_OBJECT_ID}" "${APP_CONNECTION_FILE}"
+gcloud storage cp "${GCS_CONNECTION_OBJECT_ID}" "${APP_CONNECTION_FILE}"
 sudo mv "${APP_CONNECTION_FILE}" /etc/applink/connections/
 
 docker_flags=(
